@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<div class="box wide"><h2>Admin Dashboard</h2>
+<p><b>Users:</b> {{ users|length }} &nbsp; <b>Files:</b> {{ files|length }} &nbsp; <b>Total storage:</b> {{ total|filesize }}</p></div>
+<div class="box wide"><h3>Users</h3>
+<table><tr><th>Name</th><th>Email</th><th>Role</th><th>Files</th><th>Storage</th><th></th></tr>
+{% for r in users %}<tr><td>{{ r.u.name }}</td><td>{{ r.u.email }}</td><td>{{ r.u.role }}</td>
+<td>{{ r.count }}</td><td>{{ r.used|filesize }}</td>
+<td>{% if r.u.id != current_user.id %}<form method="post" action="{{ url_for('admin_delete_user', user_id=r.u.id) }}" class="inline"
+ onsubmit="return confirm('Delete this user and all their files?')"><button class="sm red">Delete</button></form>{% endif %}</td></tr>{% endfor %}
+</table></div>
+<div class="box wide"><h3>All files</h3>
+{% if files %}<table><tr><th>File</th><th>Owner</th><th>Size</th><th>Uploaded</th><th></th></tr>
+{% for f in files %}<tr><td>{{ f.filename }}</td><td>{{ f.owner.email }}</td><td>{{ f.size|filesize }}</td>
+<td>{{ f.uploaded_at.strftime('%d %b %Y') }}</td>
+<td><form method="post" action="{{ url_for('admin_delete_file', file_id=f.id) }}" class="inline"
+ onsubmit="return confirm('Remove this file?')"><button class="sm red">Delete</button></form></td></tr>{% endfor %}</table>
+{% else %}<p>No files uploaded.</p>{% endif %}</div>
+{% endblock %}

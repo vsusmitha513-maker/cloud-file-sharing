@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CloudVault</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ body{font-family:system-ui,sans-serif;background:#f4f6fb;margin:0}
+ nav{background:#1f3a8a;color:#fff;padding:12px 24px;display:flex;justify-content:space-between}
+ nav a{color:#fff;margin-left:16px;text-decoration:none}
+ .box{max-width:420px;margin:48px auto;background:#fff;padding:28px;border-radius:10px;box-shadow:0 2px 10px #0001}
+ .wide{max-width:900px}
+ .bar{background:#e5e7eb;border-radius:6px;height:10px;margin-bottom:14px}.bar div{background:#1f3a8a;height:10px;border-radius:6px}
+ form.inline{display:inline-flex;gap:4px;margin-left:6px}form.inline input{width:140px;padding:3px;margin:0}
+ button.sm{width:auto;padding:3px 8px;margin:0}button.red{background:#b91c1c}
+ input,button{width:100%;padding:10px;margin:6px 0 14px;box-sizing:border-box}
+ button{background:#1f3a8a;color:#fff;border:0;border-radius:6px;cursor:pointer}
+ .flash{background:#fff3cd;padding:10px;border-radius:6px;margin-bottom:12px}
+ table{width:100%;border-collapse:collapse} td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}
+</style></head><body>
+<nav><b>☁ CloudVault</b><span>
+{% if current_user.is_authenticated %}{{ current_user.name }}{% if current_user.role == 'admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}<a href="{{ url_for('dashboard') }}">My Files</a><a href="{{ url_for('logout') }}">Logout</a>{% endif %}
+</span></nav>
+{% with msgs = get_flashed_messages() %}{% for m in msgs %}<div class="box flash">{{ m }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+</body></html>
